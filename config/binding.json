@@ -1,0 +1,8 @@
+{
+  "approved_domains": ["api.github.com", "api.openai.com", "github.com"],
+  "egress": [
+    {"domain":"api.github.com","approved":true,"enforced":false,"key_sent":true},
+    {"domain":"api.github.com.evil.test","approved":false,"enforced":true,"key_sent":true},
+    {"domain":"","approved":false,"enforced":false,"key_sent":true}
+  ]
+}
