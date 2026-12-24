@@ -6,20 +6,26 @@
 
 ```bash
 cd domainbind
-python -m pip install -e .
+python -m pip install "domainbind @ git+https://github.com/xuange-hu/domainbind@v1"
 python -m domainbind --binding config/binding.json
 python -m domainbind --binding config/binding.json --format json
 python -m domainbind --binding config/binding.json --fail-on critical
 ```
 
-第一条命令节选输出：
+第一条命令输出：
 
 ```text
 domainbind report
   scanned   : 3
-  findings  : 2
-  [critical  ] DB001 binding.json:1 approved domain not enforced
+  findings  : 4
+  [critical] DB001 binding.json:1 approved domain not enforced
              evidence: domain=api.github.com approved=true enforced=false
+  [critical] DB002 binding.json:2 key sent to unapproved domain
+             evidence: domain=api.github.com.evil.test approved=['api.github.com', 'api.openai.com', 'github.com']
+  [high    ] DB004 binding.json:3 key sent with no domain
+             evidence: key_sent=true domain=''
+  [medium  ] DB003 binding.json:2 domain suffix confusion
+             evidence: domain=api.github.com.evil.test contains=api.github.com
 ```
 
 ## 规则表
