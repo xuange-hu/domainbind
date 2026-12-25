@@ -1,5 +1,8 @@
 # domainbind
 
+
+[![ci](https://github.com/xuange-hu/domainbind/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/xuange-hu/domainbind/actions/workflows/ci.yml) [![v1](https://img.shields.io/badge/tag-v1-blue)](https://github.com/xuange-hu/domainbind/releases/tag/v1)
+
 **CVE-2026-136998:批准域名被记录了,却从未真正检查,换一个注入域就能把真实 API key 送出去。domainbind 专查「记录但未执行」的域名绑定。** 零依赖 Python 3.10+；text/json 双出口共用同一份 Report；每条结论带可复核证据。
 
 ## 三步跑通
